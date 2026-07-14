@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monday – Jeden Montag ein Match. Nürnberg.</title>
+<meta name="description" content="Kein Swipen. Kein Chat-Limbo. Dein persönlicher AI-Matchmaker liefert dir jeden Montag ein Match – mit fertig geplantem Date. Jetzt in Nürnberg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1d3fbf;
+    --blue-dark: #142c85;
+    --blue-light: #e9edfb;
+    --ink: #16181d;
+    --muted: #5c6270;
+    --cream: #faf8f4;
+    --white: #ffffff;
+    --border: #e6e2da;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; }
+  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.15; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 20px 0; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; color: var(--blue); }
+  .logo span { color: var(--ink); }
+  .nav-cta { background: var(--blue); color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-size: 15px; font-weight: 500; }
+  .nav-cta:hover { background: var(--blue-dark); }
+
+  .hero { padding: 72px 0 64px; text-align: center; }
+  .badge { display: inline-block; background: var(--blue-light); color: var(--blue-dark); font-size: 14px; font-weight: 500; padding: 6px 16px; border-radius: 999px; margin-bottom: 24px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 64px); max-width: 800px; margin: 0 auto 20px; }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero p.sub { font-size: clamp(17px, 2.2vw, 21px); color: var(--muted); max-width: 620px; margin: 0 auto 36px; }
+  .cta { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; padding: 16px 36px; border-radius: 999px; font-size: 17px; font-weight: 600; }
+  .cta:hover { background: var(--blue-dark); }
+  .hero .note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+  .strip { background: var(--ink); color: #d7dae1; padding: 18px 0; text-align: center; font-size: 15px; }
+  .strip strong { color: #fff; }
+
+  section { padding: 72px 0; }
+  .kicker { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+  h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 16px; }
+  .lede { font-size: 18px; color: var(--muted); max-width: 640px; margin-bottom: 44px; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .step { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; }
+  .step .num { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; color: var(--blue); background: var(--blue-light); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .step h3 { font-size: 19px; margin-bottom: 8px; }
+  .step p { font-size: 15px; color: var(--muted); }
+
+  .compare { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .compare-card { border-radius: 16px; padding: 32px 28px; }
+  .compare-card.them { background: var(--cream); border: 1px solid var(--border); }
+  .compare-card.us { background: var(--blue); color: #fff; }
+  .compare-card h3 { font-size: 21px; margin-bottom: 18px; }
+  .compare-card ul { list-style: none; }
+  .compare-card li { padding: 9px 0; font-size: 15.5px; border-bottom: 1px solid rgba(128,128,128,0.15); }
+  .compare-card.us li { border-bottom: 1px solid rgba(255,255,255,0.18); }
+  .compare-card.them li { color: var(--muted); }
+  .compare-card li:last-child { border-bottom: none; }
+
+  .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+  .faq-item summary { cursor: pointer; padding: 20px 24px; font-weight: 600; font-size: 16.5px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  .faq-item summary::after { content: "+"; font-size: 22px; color: var(--blue); font-weight: 400; }
+  .faq-item[open] summary::after { content: "–"; }
+  .faq-item div { padding: 0 24px 20px; color: var(--muted); font-size: 15.5px; }
+
+  .signup { background: var(--ink); color: #fff; }
+  .signup h2 { color: #fff; }
+  .signup .lede { color: #b8bdc9; }
+  .form-card { background: var(--white); border-radius: 20px; padding: 36px 32px; max-width: 520px; color: var(--ink); }
+  .form-card label { display: block; font-size: 14px; font-weight: 600; margin: 18px 0 6px; }
+  .form-card input, .form-card select { width: 100%; padding: 13px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; font-family: inherit; background: var(--cream); }
+  .form-card input:focus, .form-card select:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+  .form-card button { width: 100%; margin-top: 26px; background: var(--blue); color: #fff; border: none; padding: 16px; border-radius: 999px; font-size: 17px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .form-card button:hover { background: var(--blue-dark); }
+  .form-card .privacy { font-size: 12.5px; color: var(--muted); margin-top: 14px; }
+  .signup-grid { display: grid; grid-template-columns: 1fr; gap: 40px; justify-items: center; text-align: center; }
+  .signup-grid .form-card { text-align: left; width: 100%; }
+
+  footer { padding: 36px 0; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+
+  .success { display: none; text-align: center; padding: 30px 10px; }
+  .success h3 { font-size: 24px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">mon<span>day.</span></div>
+    <a class="nav-cta" href="#warteliste">Auf die Warteliste</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="badge">Startet bald in Nürnberg</div>
+    <h1>Endlich ein Grund, sich auf <em>Montag</em> zu freuen.</h1>
+    <p class="sub">Kein Swipen. Kein Chat-Limbo. Dein persönlicher Matchmaker lernt dich wirklich kennen – und liefert dir jeden Montag ein Match, das zu dir passt. Mit fertig geplantem Date.</p>
+    <a class="cta" href="#warteliste">Kostenlos auf die Warteliste</a>
+    <p class="note">Die ersten 100 Nürnberger:innen sind beim Start kostenlos dabei.</p>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap"><strong>78 %</strong> aller Dating-App-Nutzer sind ausgebrannt vom Swipen. Wir auch. Deshalb gibt es Monday.</div>
+</div>
+
+<section id="ablauf">
+  <div class="wrap">
+    <p class="kicker">So funktioniert's</p>
+    <h2>Eine App musst du nicht installieren.<br>Monday läuft in WhatsApp.</h2>
+    <p class="lede">Du unterhältst dich per Sprachnachricht mit deinem Matchmaker – wie mit einer guten Freundin, die alle kennt und dich verkuppeln will.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Erzähl von dir</h3>
+        <p>Ein entspanntes Gespräch per WhatsApp statt Profil-Formular. Was dich ausmacht, was du suchst, was gar nicht geht. Dein Matchmaker lernt auch, wer dir optisch gefällt.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Wir suchen für dich</h3>
+        <p>Dein Matchmaker prüft für dich hunderte Profile – Persönlichkeit, Ziele, Humor und Typ. Beidseitig. Du musst nie wieder swipen.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Montag, 18 Uhr</h3>
+        <p>Ein Vorschlag pro Woche: warum ihr passt, mit Stimmprobe. Sagt ihr beide Ja, seht ihr die Fotos voneinander.</p>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <h3>Direkt zum Date</h3>
+        <p>Kein wochenlanges Hin- und Herschreiben: Monday schlägt Tag und Ort in Nürnberg vor und reserviert den Tisch. Ihr müsst nur noch hingehen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="wrap">
+    <p class="kicker">Der Unterschied</p>
+    <h2>Dating-Apps wollen deine Zeit.<br>Monday will, dass du sie nicht mehr brauchst.</h2>
+    <p class="lede">Swipe-Apps verdienen daran, dass du bleibst. Wir daran, dass es funktioniert.</p>
+    <div class="compare-grid">
+      <div class="compare-card them">
+        <h3>Swipe-Apps</h3>
+        <ul>
+          <li>Endloses Swipen nach Foto-Bauchgefühl</li>
+          <li>Matches, die nie antworten</li>
+          <li>Wochenlanger Chat, der im Sand verläuft</li>
+          <li>Design, das dich in der App halten soll</li>
+          <li>Du bist das Produkt</li>
+        </ul>
+      </div>
+      <div class="compare-card us">
+        <h3>Monday</h3>
+        <ul>
+          <li>Ein handverlesenes Match pro Woche</li>
+          <li>Nur Vorschläge mit beidseitigem Interesse – auch optisch</li>
+          <li>Fertig geplantes Date statt Chat-Limbo</li>
+          <li>Kein Feed, kein Scrollen, keine App</li>
+          <li>Dein zweites Date ist unser Erfolg</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="kicker">Häufige Fragen</p>
+    <h2>Gute Fragen. Ehrliche Antworten.</h2>
+    <p class="lede"></p>
+    <details class="faq-item">
+      <summary>Ist das ein Blind Date? Ich will schon sehen, mit wem ich mich treffe.</summary>
+      <div>Nein. Bevor du zum Date gehst, hast du das Foto gesehen und Ja gesagt – genau wie die andere Person. Der Unterschied zu Swipe-Apps: Dein Matchmaker kennt deinen Typ und schlägt dir nur Menschen vor, die dir mit hoher Wahrscheinlichkeit auch optisch gefallen. Erst kommt das Warum, dann das Foto, dann das Date.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Warum nur ein Match pro Woche?</summary>
+      <div>Weil 200 halbherzige Matches der Grund sind, warum Dating-Apps frustrieren. Ein sorgfältig geprüfter Vorschlag pro Woche bedeutet: Jedes Match ist es wert, ernst genommen zu werden – von beiden Seiten.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Was passiert mit meinen Daten und Sprachnachrichten?</summary>
+      <div>Deine Daten bleiben in der EU und werden ausschließlich fürs Matching verwendet – niemals für Werbung verkauft. Fotos sind privat und werden erst nach deinem ausdrücklichen Ja der anderen Person gezeigt. Du kannst jederzeit die Löschung aller Daten verlangen (DSGVO).</div>
+    </details>
+    <details class="faq-item">
+      <summary>Was kostet Monday?</summary>
+      <div>Die Warteliste und das Kennenlern-Gespräch sind kostenlos. Die ersten 100 Nürnberger:innen nutzen Monday beim Start komplett gratis. Danach zahlst du erst dann, wenn es ein beidseitiges Ja gibt – nicht fürs Suchen, sondern fürs Finden.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Warum Nürnberg?</summary>
+      <div>Weil gutes Matching Dichte braucht. Wir starten bewusst in einer Stadt und machen sie richtig gut, statt überall gleichzeitig mittelmäßig zu sein. Nürnberg, Fürth und Erlangen zuerst – dann sehen wir weiter.</div>
+    </details>
+  </div>
+</section>
+
+<section class="signup" id="warteliste">
+  <div class="wrap signup-grid">
+    <div>
+      <p class="kicker" style="color:#8fa3f0;">Warteliste</p>
+      <h2>Sichere dir deinen Platz.</h2>
+      <p class="lede" style="margin-bottom:0;">Monday startet, sobald genug Nürnberger:innen dabei sind. Je früher du dich einträgst, desto früher bekommst du deinen ersten Montag.</p>
+    </div>
+    <form class="form-card" id="waitlist-form" action="https://formspree.io/f/mgogvlke" method="POST">
+      <label for="name">Vorname</label>
+      <input type="text" id="name" name="vorname" required placeholder="Dein Vorname">
+      <label for="alter">Alter</label>
+      <input type="number" id="alter" name="alter" min="18" max="99" required placeholder="z. B. 28">
+      <label for="ich">Ich bin … und suche …</label>
+      <select id="ich" name="konstellation" required>
+        <option value="" disabled selected>Bitte wählen</option>
+        <option>Frau, suche Mann</option>
+        <option>Mann, suche Frau</option>
+        <option>Frau, suche Frau</option>
+        <option>Mann, suche Mann</option>
+        <option>Divers / anderes</option>
+      </select>
+      <label for="handy">WhatsApp-Nummer</label>
+      <input type="tel" id="handy" name="whatsapp" required placeholder="+49 …">
+      <label for="email">E-Mail (optional)</label>
+      <input type="email" id="email" name="email" placeholder="du@beispiel.de">
+      <button type="submit">Auf die Warteliste – kostenlos</button>
+      <p class="privacy">Mit dem Absenden stimmst du zu, dass wir dich per WhatsApp oder E-Mail zum Start von Monday kontaktieren. Keine Werbung, jederzeit abbestellbar. <a href="#">Datenschutz</a></p>
+    </form>
+    <div class="success form-card" id="success-msg">
+      <h3>Du bist dabei! 🎉</h3>
+      <p>Wir melden uns per WhatsApp, sobald Monday in Nürnberg startet. Erzähl deinen Single-Freunden davon – je mehr mitmachen, desto besser deine Matches.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Monday · Nürnberg</div>
+    <div><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · <a href="mailto:hallo@getmonday.de">Kontakt</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('waitlist-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    var form = e.target;
+    var data = new FormData(form);
+    try {
+      var res = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+      } else { alert('Etwas ist schiefgelaufen. Bitte versuch es noch einmal.'); }
+    } catch (err) { alert('Etwas ist schiefgelaufen. Bitte versuch es noch einmal.'); }
+  });
+</script>
+
+</body>
+</html>
